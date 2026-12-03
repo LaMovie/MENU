@@ -83,72 +83,34 @@ body {
    <h3 id="H">📺 AIDA-TV 📺</h3>             
   
   <button id="FULL">Pantalla Completa</button>
-       
+     
        <pre class="Opaco">
     °LA MOVIE
    PROPERTY°
          </pre>
             </div>
+            
+  <script src="Caps.js"></script>
+  
 <script>
     window.onload = function() {
-        var AIDA = [
-            'https://archive.org/download/3x-01-source/3x01%28Source%29.mp4',
-            'https://archive.org/download/3x-01-source/3x02%28Source%29.mp4',
-            'https://archive.org/download/3x-01-source/3x03%28Source%29.mp4',
-             'https://archive.org/download/3x-01-source/3x04%28Source%29_1.mp4', 
-             'https://archive.org/download/3x-01-source/3x05%28Source%29_1.mp4', 
-             'https://archive.org/download/3x-01-source/3x06%28Source%29_1.mp4', 
-             'https://archive.org/download/3x-01-source/3x07%28Source%29_1.mp4',
-              'https://archive.org/download/3x-01-source/3x08%28Source%29_1.mp4',
-               'https://archive.org/download/3x-01-source/3x09%28Source%29_1.mp4',
-                'https://archive.org/download/3x-01-source/3x10%28Source%29_1.mp4', 
-                'https://archive.org/download/3x-01-source/3x11%28Source%29_1.mp4',
-                 'https://archive.org/download/3x-01-source/3x12%28Source%29_1.mp4',
-                  'https://archive.org/download/3x-01-source/3x13%28Source%29_1.mp4', 
-                  'https://archive.org/download/3x-01-source/3x14%28Source%29.mp4',
-                   'https://archive.org/download/4x-08-source-1/4x01%28Source%29.mp4',
-                    'https://archive.org/download/4x-08-source-1/4x02%28Source%29.mp4', 
-                    'https://archive.org/download/4x-08-source-1/4x03%28Source%29.mp4', 
-                    'https://archive.org/download/4x-08-source-1/4x04%28Source%29.mp4', 
-                    'https://archive.org/download/4x-08-source-1/4x05%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x06%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x07%28Source%29_1.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x08%28Source%29_1.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x09%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x10%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x11%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x12%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x13%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x14%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x15%28Source%29.mp4',
-                     'https://archive.org/download/4x-08-source-1/4x16%28Source%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x01%28Source%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x02%28Source%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x03.mp4',
-                  'https://archive.org/download/5x-03_202405/5x04.mp4',
-                  'https://archive.org/download/5x-03_202405/5x05.mp4',
-                  'https://archive.org/download/5x-03_202405/5x06%28MP4%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x07%28MP4%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x08%28MP4%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x09%28MP4%29.mp4',
-                  'https://archive.org/download/5x-03_202405/5x10%28MP4%29.mp4'
-  ];
-
- var MIX = AIDA[Math.floor(Math.random() * AIDA.length)]; 
+   
+  var MIX = AIDA[Math.floor(Math.random() * AIDA.length)]; 
     
      V.src = MIX;
         
     // Buscamos un patrón del tipo "número x número" (ej: 3x01, 4x12, 5x03) en el enlace.
     
-        var match = MIX.match(/(\d+x\d+)/i);
+       var URL = decodeURIComponent(MIX);
+        
+   var match = URL.match(/(\d+\s*[x×]\s*\d+)/i);
+        
         if (match) {
-            // Si lo encuentra, extrae el texto (ej: "3x01") y lo formatea ordenadamente en el H3.
-            
- var cap = match[1].toLowerCase();
-   
+            var cap = match[1].replace(/\s+/g, "").replace("×", "x").toLowerCase();
+ 
  H.innerText = "📺 " + cap + " 📺";
-        }
-    }; 
+     }
+  }; 
 </script>
 
 <script>
