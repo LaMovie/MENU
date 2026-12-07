@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stream Chat Premium</title>
-    <style>
-        :root {
-            --bg-main: #000;
-            --bg-panel: #18181c;
-            --bg-input: #1f1f24;
-            --border-color: #2d2d35;
-            --accent-green: #11af45; 
-            --neon-green: #00ff66;
-            --text-main: #ffffff;
-            --text-muted: #aaaaaa;
-            --bubble-other: #24242b;
-            --bubble-me: #0a2f14; 
-        }
+<style>
+:root {
+    --bg-main: #000;
+    --bg-panel: #18181c;
+    --bg-input: #1f1f24;
+    --border-color: #2d2d35;
+    --accent-green: #11af45; 
+    --neon-green: #00ff66;
+    --text-main: #ffffff;
+    --text-muted: #aaaaaa;
+    --bubble-other: #24242b;
+    --bubble-me: #0a2f14; 
+}
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -54,17 +54,20 @@
             min-height: 0;
         }
 
-        /* 💻 PC: Lado a Lado */
-@media (min-width: 900px) {
-           .app-container { flex-direction: row; }
-            #left-panel { width: 60%; height: 100%; overflow-y: auto; border-right: 1px solid var(--border-color); }
-            #right-panel { width: 40%; height: 100%; }
+        /* PC: Lado a Lado */
+ @media (min-width: 900px) {          
+            .app-container { flex-direction: row; }
+            #left-panel { width: 40%; height: 75%; display: flex; flex-direction: column; border-right: 1px solid var(--border-color); overflow: hidden; }
+            #right-panel { width: 60%; height: 100%; }
+            #video-container { flex-grow: 1; display: flex; flex-direction: column; min-height: 0; }
+            #I { height: 100%; aspect-ratio: auto; }
         }
+        
 
         /* VIDEO */
-        #video-container { width: 100%; background: #000; flex-shrink: 0; }
-        video { width: 100%; display: block; aspect-ratio: 16/9; outline: none; }
-
+        #video-container { width:  100%; background: #000; flex-shrink: 0; }
+        iframe { width: 100%; height: 40vh; display: block;  outline: none; }
+        
         /* BARRA DE ESTADO */
         #status-bar {
             display: flex; align-items: center; background: #000; 
@@ -81,7 +84,7 @@
         .status-right .user-name-display { color: var(--text-main); font-weight: 500; }
 
         /* CANAL ÚNICO */
-        #controles { display: flex; padding: 8px 12px; background: var(--bg-main); flex-shrink: 0; border-bottom: 1px solid var(--border-color); justify-content: space-between; align-items: center; }
+        #controles { display: flex; padding: 8px 12px; background: var(--bg-main); flex-shrink: 0; border-bottom: 1px solid var(--border-color); }
         .channel-btn { 
             background: var(--bg-input); color: var(--neon-green); 
             border: 1px solid var(--neon-green); padding: 0 16px; border-radius: 20px; 
@@ -135,23 +138,7 @@
         #btn-enviar { background: var(--accent-green); border: none; width: 42px; height: 42px; min-width: 42px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         #btn-enviar:hover { background: var(--neon-green); box-shadow: 0 0 8px rgba(0, 255, 102, 0.4); }
         .send-icon { width: 18px; height: 18px; stroke: #000; stroke-width: 1.5; fill: none; stroke-linejoin: round; stroke-linecap: round; margin-right: 2px; }
-        
-#FULL {        
-    color: black;
-    opacity: 0.5;
-    font-size: 12px;
-    background: gray;
-    font-weight: bold;    
-    padding: 5px 15px;
-    border-radius: 50px;    
-    border: none;
- &:hover {
-     color: #aaa;
-     background: #007;
-     border: 1px solid #aaa;
- }       
-}
-    </style>
+</style>
 </head>
 <body>
 
@@ -159,24 +146,9 @@
         <!-- LADO IZQUIERDO -->
         <div id="left-panel">
             <div id="video-container">
-                <!-- Contenedor con id="video-wrapper" para que al pasar a pantalla completa no salgan controles nativos -->
-                <div id="video-wrapper" style="position:relative;width:100%;aspect-ratio:16/9;background:#111827;overflow:hidden">
-                    <video id="aida-live" src="https://aida-live-stream.base44.app/api/aida/stream" autoplay muted playsinline style="width:100%;height:100%;object-fit:contain;background:#111827"></video>
-                    
-                    <!-- Insignia de EN VIVO (Esquina superior izquierda) -->
-                    <div style="position:absolute;left:12px;top:12px;display:flex;gap:6px;font:600 11px/1.2 system-ui,sans-serif;color:#fff;pointer-events:none">
-                        <span style="display:flex;align-items:center;gap:6px;background:rgba(17,24,39,.82);padding:5px 8px;border-radius:2px;letter-spacing:.16em">EN VIVO</span>
-                        <span style="display:flex;overflow:hidden;border-radius:2px;background:rgba(17,24,39,.82)">
-                            <b id="aida-ep" style="background:#1E3A8A;padding:5px 8px;font-family:ui-monospace,monospace;letter-spacing:.12em"></b>
-                            <span id="aida-title" style="padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw"></span>
-                        </span>
-                    </div>
-
-                    <!-- Botón de Sonido (Esquina inferior derecha) -->
-                    <button id="sound-toggle-btn" style="position:absolute;right:12px;bottom:12px;background:rgba(17,24,39,0.85);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:6px 12px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 12px system-ui,sans-serif;z-index:10;backdrop-filter:blur(4px);">
-                        <span id="sound-icon">🔇</span> <span id="sound-text"></span>
-                    </button>
-                </div>
+                
+ <iframe id="I" src="https://aida-tv-7b44dc51.base44.app/" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+               
             </div>
 
             <div id="status-bar">
@@ -201,7 +173,6 @@
 
             <div id="controles">
                 <button class="channel-btn">👅 AIDA TV</button>
-                <button id="FULL">Pantalla Completa</button>
             </div>
         </div>
 
@@ -364,81 +335,6 @@
                   enviarMensaje();
               }
         });
-
-        // --- SCRIPT DE REPRODUCCIÓN, SINCRONIZACIÓN Y PANTALLA COMPLETA ---
-        (function () {
-            var v = document.getElementById("aida-live");
-            var epEl = document.getElementById("aida-ep");
-            var titleEl = document.getElementById("aida-title");
-            
-            var soundBtn = document.getElementById("sound-toggle-btn");
-            var soundIcon = document.getElementById("sound-icon");
-
-            var API = "https://aida-live-stream.base44.app/api/aida/live";
-            var ep = null;
-
-            function pad(n) { return (n < 10 ? "0" : "") + n; }
-
-            soundBtn.addEventListener("click", function () {
-                v.muted = !v.muted;
-                soundIcon.textContent = v.muted ? "🔇" : "🔊";
-            });
-
-            function start(c) {
-                ep = c.season + "x" + c.episode;
-                v.src = c.url;
-                v.addEventListener("loadedmetadata", function () {
-                    v.currentTime = c.offset;
-                    v.play().catch(function () {});
-                }, { once: true });
-            }
-
-            function sync() {
-                fetch(API, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-                    var c = d.current, key = c.season + "x" + c.episode;
-                    epEl.textContent = "T" + c.season + " x " + pad(c.episode);
-                    titleEl.textContent = c.title;
-                    if (ep === null) {
-                        ep = key;
-                        var seek = function () { v.currentTime = c.offset; v.play().catch(function () {}); };
-                        if (v.readyState >= 1) { seek(); } else { v.addEventListener("loadedmetadata", seek, { once: true }); }
-                        return;
-                    }
-                    if (key !== ep) { start(c); return; }
-                    if (Math.abs(v.currentTime - c.offset) > 4) { v.currentTime = c.offset; }
-                }).catch(function () {});
-            }
-            sync();
-            setInterval(sync, 15000);
-        })();
-
-   // 📼 Control de Pantalla Completa sobre el contenedor general para ocultar controles nativos
-        var btnFull = document.querySelector('#FULL');
-        var videoWrapper = document.querySelector('#video-wrapper');
-
-        if (btnFull && videoWrapper) {
-            btnFull.addEventListener('click', () => {
-                if (videoWrapper.requestFullscreen) {
-                    videoWrapper.requestFullscreen();
-                } else if (videoWrapper.mozRequestFullScreen) {
-                    videoWrapper.mozRequestFullScreen();
-                } else if (videoWrapper.webkitRequestFullscreen) {
-                    videoWrapper.webkitRequestFullscreen();
-                } else if (videoWrapper.msRequestFullscreen) {
-                    videoWrapper.msRequestFullscreen();
-                }
-            });
-        }
     </script>
 </body>
-</html>     
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
+</html>
