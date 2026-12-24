@@ -78,7 +78,7 @@ body {
      
   <h1 id="T">👄 AIDA-TV 👅</h1><br/>
      
-    <video poster="IMG/imagen_12.jpg" id="V" src="" autoplay controls></video>
+    <video poster="IMG/imagen_12.jpg" id="V" src="" preload controls></video>
              
    <h3 id="H">📺 AIDA-TV 📺</h3>             
   
@@ -111,6 +111,10 @@ body {
  H.innerText = "📺 " + cap + " 📺";
      }
   }; 
+    
+      setInterval(() => {
+       V.play();
+   }, 3000);
 </script>
 
 <script>
